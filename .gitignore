@@ -17,3 +17,13 @@ Thumbs.db
 # Keep only the tool's own self-scan demo.
 sample/*
 !sample/depscope.json
+
+# bootstrap-repo: ergaenzte Pflichteintraege
+.env
+.plans/
+.mdd/audits/
+/.claude/
+/.claire/
+/*.md
+!/README.md
+**/App_Data/
