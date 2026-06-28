@@ -1,0 +1,26 @@
+@using MudBlazor
+@using DepScope.Web.Services
+@inject ThemeService ThemeService
+
+<MudThemeProvider IsDarkMode="ThemeService.IsDarkMode" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<Router AppAssembly="typeof(App).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)" />
+        <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <MudText Typo="Typo.h5">Page not found.</MudText>
+    </NotFound>
+</Router>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        ThemeService.Changed += StateHasChanged;
+        await ThemeService.InitializeAsync();
+    }
+}

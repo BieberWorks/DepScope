@@ -1,0 +1,169 @@
+@page "/"
+@inject SnapshotService SnapshotService
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+<PageTitle>DepScope — Import</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-1">Import Snapshot</MudText>
+<MudText Typo="Typo.body2" Class="mb-4" Color="Color.Secondary">
+    Run <code>depscope scan &lt;solution&gt; -o depscope.json</code> locally,
+    then import the file here. No data leaves your browser.
+</MudText>
+
+@if (SnapshotService.LoadError is not null)
+{
+    <MudAlert Severity="Severity.Error" Class="mb-4" ShowCloseIcon="true"
+              CloseIconClicked="() => SnapshotService.Clear()">
+        @SnapshotService.LoadError
+    </MudAlert>
+}
+
+@if (SnapshotService.HasSnapshot)
+{
+    var snap = SnapshotService.Snapshot!;
+    <MudAlert Severity="Severity.Success" Class="mb-4">
+        Loaded <strong>@snap.ScanRoot</strong> —
+        @snap.Nodes.Count nodes, @snap.Edges.Count edges,
+        @snap.Findings.Count findings.
+        Generated @snap.GeneratedAt by @snap.Tool.Name @snap.Tool.Version.
+    </MudAlert>
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <MudButton Variant="Variant.Filled" Color="Color.Primary"
+                   StartIcon="@Icons.Material.Filled.AccountTree"
+                   OnClick='() => Nav.NavigateTo("graph")'>
+            Open Graph
+        </MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Secondary"
+                   StartIcon="@Icons.Material.Filled.BugReport"
+                   OnClick='() => Nav.NavigateTo("findings")'>
+            View Findings (@snap.Findings.Count)
+        </MudButton>
+        <MudButton Variant="Variant.Outlined"
+                   StartIcon="@Icons.Material.Filled.Clear"
+                   OnClick="() => SnapshotService.Clear()">
+            Clear
+        </MudButton>
+    </div>
+}
+
+@* Drag & Drop zone — uses a wrapper div for drag events; InputFile inside for the actual pick *@
+<div class="@_dropZoneCss"
+     @ondragover:preventDefault="true"
+     @ondragleave="OnDragLeave"
+     @ondrop:preventDefault="true"
+     @ondrop="OnDrop">
+    <MudPaper Outlined="true" Class="pa-6 d-flex flex-column align-center justify-center"
+              Style="min-height:180px; border-style:dashed; cursor:pointer; border-radius:12px;">
+        <MudIcon Icon="@Icons.Material.Filled.UploadFile" Size="Size.Large"
+                 Color="Color.Primary" Class="mb-2" />
+        <MudText Typo="Typo.h6">Drop <code>depscope.json</code> here</MudText>
+        <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
+            or click to browse
+        </MudText>
+        <InputFile id="file-picker" OnChange="OnFileSelected" accept=".json"
+                   style="display:none" />
+        <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small"
+                   OnClick="OpenFilePicker">
+            Browse File
+        </MudButton>
+    </MudPaper>
+</div>
+
+@if (_loading)
+{
+    <MudProgressLinear Indeterminate="true" Class="mt-2 mb-2" />
+}
+
+@if (!SnapshotService.HasSnapshot && _hasStoredSnapshot && !_loading)
+{
+    <MudAlert Severity="Severity.Info" Class="mt-3">
+        A previous snapshot is stored in your browser.
+        <MudButton Variant="Variant.Text" Color="Color.Info" Size="Size.Small"
+                   OnClick="RestoreStoredAsync">
+            Restore it
+        </MudButton>
+    </MudAlert>
+}
+
+@if (SnapshotService.Snapshot?.Warnings.Count > 0)
+{
+    <MudExpansionPanels Class="mt-3">
+        <MudExpansionPanel Text="@($"Scanner warnings ({SnapshotService.Snapshot.Warnings.Count})")">
+            @foreach (var w in SnapshotService.Snapshot.Warnings)
+            {
+                <MudText Typo="Typo.body2" Class="mb-1">@w</MudText>
+            }
+        </MudExpansionPanel>
+    </MudExpansionPanels>
+}
+
+@code {
+    private bool _loading;
+    private bool _dragging;
+    private bool _hasStoredSnapshot;
+
+    private string _dropZoneCss => _dragging ? "mud-theme-primary mt-0 mb-4" : "mt-0 mb-4";
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var raw = await JS.InvokeAsync<string?>("localStorage.getItem", "depscope.snapshot");
+            _hasStoredSnapshot = !string.IsNullOrEmpty(raw);
+        }
+        catch { }
+
+        if (!SnapshotService.HasSnapshot && _hasStoredSnapshot)
+            await SnapshotService.TryRestoreFromStorageAsync();
+    }
+
+    private async Task RestoreStoredAsync()
+    {
+        _loading = true;
+        await SnapshotService.TryRestoreFromStorageAsync();
+        _loading = false;
+    }
+
+    private void OnDragLeave(DragEventArgs _) => _dragging = false;
+
+    private async Task OnDrop(DragEventArgs _)
+    {
+        _dragging = false;
+        // Drag-drop file reading requires the InputFile component — trigger via click
+        await JS.InvokeVoidAsync("eval", "document.getElementById('file-picker').click()");
+    }
+
+    private async Task OpenFilePicker()
+    {
+        await JS.InvokeVoidAsync("eval", "document.getElementById('file-picker').click()");
+    }
+
+    private async Task OnFileSelected(InputFileChangeEventArgs e)
+    {
+        var file = e.File;
+        if (file is null) return;
+
+        _loading = true;
+        StateHasChanged();
+
+        try
+        {
+            using var stream = file.OpenReadStream(maxAllowedSize: 50 * 1024 * 1024);
+            using var reader = new System.IO.StreamReader(stream);
+            var json = await reader.ReadToEndAsync();
+            var success = await SnapshotService.ImportJsonAsync(json);
+            if (success)
+                Nav.NavigateTo("graph");
+        }
+        catch (Exception ex)
+        {
+            // Surface the error through the service so the alert renders
+            await SnapshotService.ImportJsonAsync($"{{\"invalid\":{System.Text.Json.JsonSerializer.Serialize(ex.Message)}}}");
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+}

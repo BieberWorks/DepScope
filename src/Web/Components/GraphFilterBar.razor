@@ -1,0 +1,75 @@
+@* Filter bar for the Graph page — extracted to avoid RenderFragment-in-code-block issues. *@
+
+<MudGrid Spacing="2">
+    <MudItem xs="12" sm="6" md="3">
+        <MudSelect T="string" Label="Layout" Value="LayoutMode"
+                   ValueChanged="OnLayoutModeChanged">
+            <MudSelectItem T="string" Value="@("cose")">Force-directed</MudSelectItem>
+            <MudSelectItem T="string" Value="@("dagre")">Hierarchical (TB)</MudSelectItem>
+            <MudSelectItem T="string" Value="@("dagre-lr")">Hierarchical (LR)</MudSelectItem>
+            <MudSelectItem T="string" Value="@("breadthfirst")">Breadthfirst</MudSelectItem>
+            <MudSelectItem T="string" Value="@("concentric")">Concentric (tier)</MudSelectItem>
+            <MudSelectItem T="string" Value="@("circle")">Circle</MudSelectItem>
+            <MudSelectItem T="string" Value="@("grid")">Grid</MudSelectItem>
+        </MudSelect>
+    </MudItem>
+    <MudItem xs="12" sm="6" md="3">
+        <MudText Typo="Typo.caption" Class="mb-1">Origin filter</MudText>
+        <MudToggleGroup T="string" SelectionMode="SelectionMode.MultiSelection"
+                        Values="VisibleOrigins" ValuesChanged="OnOriginsChanged"
+                        Size="Size.Small" Outlined="true" Dense="true">
+            <MudToggleItem T="string" Value="@("internal")">Internal</MudToggleItem>
+            <MudToggleItem T="string" Value="@("firstparty")">1st-party</MudToggleItem>
+            <MudToggleItem T="string" Value="@("thirdparty")">3rd-party</MudToggleItem>
+        </MudToggleGroup>
+    </MudItem>
+    <MudItem xs="12" sm="6" md="3">
+        <MudText Typo="Typo.caption" Class="mb-1">Edge kind</MudText>
+        <MudToggleGroup T="string" SelectionMode="SelectionMode.MultiSelection"
+                        Values="VisibleEdgeKinds" ValuesChanged="OnEdgeKindsChanged"
+                        Size="Size.Small" Outlined="true" Dense="true">
+            <MudToggleItem T="string" Value="@("project")">Project</MudToggleItem>
+            <MudToggleItem T="string" Value="@("package")">Package</MudToggleItem>
+        </MudToggleGroup>
+    </MudItem>
+    @if (HasTransitiveEdges)
+    {
+        <MudItem xs="12" sm="6" md="3">
+            <MudText Typo="Typo.caption" Class="mb-1">Edge relation</MudText>
+            <MudToggleGroup T="string" SelectionMode="SelectionMode.MultiSelection"
+                            Values="VisibleRelations" ValuesChanged="OnRelationsChanged"
+                            Size="Size.Small" Outlined="true" Dense="true">
+                <MudToggleItem T="string" Value="@("direct")">Direct</MudToggleItem>
+                <MudToggleItem T="string" Value="@("transitive")">Transitive</MudToggleItem>
+            </MudToggleGroup>
+        </MudItem>
+    }
+    <MudItem xs="12" sm="6" md="3" Class="d-flex align-end gap-1 flex-wrap pb-1">
+        <MudIconButton Icon="@Icons.Material.Filled.Save" Title="Save positions"
+                       Size="Size.Small" OnClick="OnSaveLayout" />
+        <MudButton Variant="Variant.Outlined" Size="Size.Small" OnClick="OnResetLayout">
+            Reset Layout
+        </MudButton>
+        <MudButton Variant="Variant.Outlined" Size="Size.Small" OnClick="OnResetFilters">
+            Reset Filters
+        </MudButton>
+    </MudItem>
+</MudGrid>
+
+@code {
+    [Parameter] public string LayoutMode { get; set; } = "cose";
+    [Parameter] public IEnumerable<string> VisibleOrigins    { get; set; } = ["internal", "firstparty", "thirdparty"];
+    [Parameter] public IEnumerable<string> VisibleEdgeKinds  { get; set; } = ["project", "package"];
+    [Parameter] public IEnumerable<string> VisibleRelations  { get; set; } = ["direct"];
+    [Parameter] public bool HasTransitiveEdges { get; set; }
+
+    [Parameter] public EventCallback<string>              OnLayoutChanged    { get; set; }
+    [Parameter] public EventCallback<IEnumerable<string>> OnOriginsChanged   { get; set; }
+    [Parameter] public EventCallback<IEnumerable<string>> OnEdgeKindsChanged { get; set; }
+    [Parameter] public EventCallback<IEnumerable<string>> OnRelationsChanged { get; set; }
+    [Parameter] public EventCallback OnSaveLayout   { get; set; }
+    [Parameter] public EventCallback OnResetLayout  { get; set; }
+    [Parameter] public EventCallback OnResetFilters { get; set; }
+
+    private async Task OnLayoutModeChanged(string mode) => await OnLayoutChanged.InvokeAsync(mode);
+}

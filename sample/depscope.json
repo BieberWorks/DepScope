@@ -1,0 +1,1350 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "DepScope",
+    "version": "0.1.0"
+  },
+  "generatedAt": "2026-06-28T10:38:06.0280075\u002B00:00",
+  "inputMode": "solution",
+  "scanRoot": "DepScope.slnx",
+  "hasResolvedGraph": true,
+  "nodes": [
+    {
+      "id": "DepScope.Scanner.Model",
+      "label": "DepScope.Scanner.Model",
+      "kind": "project",
+      "origin": "internal",
+      "group": "/src/Scanner.Model/",
+      "targetFrameworks": [
+        "net10.0"
+      ],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "depscope",
+      "label": "depscope",
+      "kind": "project",
+      "origin": "internal",
+      "group": "/src/Scanner/",
+      "targetFrameworks": [
+        "net10.0"
+      ],
+      "outputType": "Exe",
+      "isTest": false,
+      "tier": 1
+    },
+    {
+      "id": "DepScope.Web",
+      "label": "DepScope.Web",
+      "kind": "project",
+      "origin": "internal",
+      "group": "/src/Web/",
+      "targetFrameworks": [
+        "net10.0"
+      ],
+      "isTest": false,
+      "tier": 1
+    },
+    {
+      "id": "DepScope.Scanner.Tests",
+      "label": "DepScope.Scanner.Tests",
+      "kind": "project",
+      "origin": "internal",
+      "group": "/tests/Scanner.Tests/",
+      "targetFrameworks": [
+        "net10.0"
+      ],
+      "outputType": "Exe",
+      "isTest": true,
+      "tier": 2
+    },
+    {
+      "id": "System.CommandLine",
+      "label": "System.CommandLine",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.Logging.Console",
+      "label": "Microsoft.Extensions.Logging.Console",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.DependencyInjection",
+      "label": "Microsoft.Extensions.DependencyInjection",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.AspNetCore.Components.WebAssembly",
+      "label": "Microsoft.AspNetCore.Components.WebAssembly",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "MudBlazor",
+      "label": "MudBlazor",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.NET.Test.Sdk",
+      "label": "Microsoft.NET.Test.Sdk",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "xunit.v3",
+      "label": "xunit.v3",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "xunit.runner.visualstudio",
+      "label": "xunit.runner.visualstudio",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Shouldly",
+      "label": "Shouldly",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.Configuration",
+      "label": "Microsoft.Extensions.Configuration",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.Configuration.Abstractions",
+      "label": "Microsoft.Extensions.Configuration.Abstractions",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.Configuration.Binder",
+      "label": "Microsoft.Extensions.Configuration.Binder",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "label": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.Logging",
+      "label": "Microsoft.Extensions.Logging",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.Logging.Abstractions",
+      "label": "Microsoft.Extensions.Logging.Abstractions",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.Logging.Configuration",
+      "label": "Microsoft.Extensions.Logging.Configuration",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.Options",
+      "label": "Microsoft.Extensions.Options",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.Options.ConfigurationExtensions",
+      "label": "Microsoft.Extensions.Options.ConfigurationExtensions",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.Primitives",
+      "label": "Microsoft.Extensions.Primitives",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.AspNetCore.App.Internal.Assets",
+      "label": "Microsoft.AspNetCore.App.Internal.Assets",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.AspNetCore.Authorization",
+      "label": "Microsoft.AspNetCore.Authorization",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.AspNetCore.Components",
+      "label": "Microsoft.AspNetCore.Components",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.AspNetCore.Components.Analyzers",
+      "label": "Microsoft.AspNetCore.Components.Analyzers",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.AspNetCore.Components.Forms",
+      "label": "Microsoft.AspNetCore.Components.Forms",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.AspNetCore.Components.Web",
+      "label": "Microsoft.AspNetCore.Components.Web",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.AspNetCore.Metadata",
+      "label": "Microsoft.AspNetCore.Metadata",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.Configuration.FileExtensions",
+      "label": "Microsoft.Extensions.Configuration.FileExtensions",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.Configuration.Json",
+      "label": "Microsoft.Extensions.Configuration.Json",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.Diagnostics",
+      "label": "Microsoft.Extensions.Diagnostics",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.Diagnostics.Abstractions",
+      "label": "Microsoft.Extensions.Diagnostics.Abstractions",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.FileProviders.Abstractions",
+      "label": "Microsoft.Extensions.FileProviders.Abstractions",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.FileProviders.Physical",
+      "label": "Microsoft.Extensions.FileProviders.Physical",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.FileSystemGlobbing",
+      "label": "Microsoft.Extensions.FileSystemGlobbing",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.Localization",
+      "label": "Microsoft.Extensions.Localization",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.Localization.Abstractions",
+      "label": "Microsoft.Extensions.Localization.Abstractions",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Extensions.Validation",
+      "label": "Microsoft.Extensions.Validation",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.JSInterop",
+      "label": "Microsoft.JSInterop",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.JSInterop.WebAssembly",
+      "label": "Microsoft.JSInterop.WebAssembly",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.NET.ILLink.Tasks",
+      "label": "Microsoft.NET.ILLink.Tasks",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.NET.Sdk.WebAssembly.Pack",
+      "label": "Microsoft.NET.Sdk.WebAssembly.Pack",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "DiffEngine",
+      "label": "DiffEngine",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "EmptyFiles",
+      "label": "EmptyFiles",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.ApplicationInsights",
+      "label": "Microsoft.ApplicationInsights",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Bcl.AsyncInterfaces",
+      "label": "Microsoft.Bcl.AsyncInterfaces",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.CodeCoverage",
+      "label": "Microsoft.CodeCoverage",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Testing.Extensions.Telemetry",
+      "label": "Microsoft.Testing.Extensions.Telemetry",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Testing.Extensions.TrxReport.Abstractions",
+      "label": "Microsoft.Testing.Extensions.TrxReport.Abstractions",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Testing.Platform",
+      "label": "Microsoft.Testing.Platform",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Testing.Platform.MSBuild",
+      "label": "Microsoft.Testing.Platform.MSBuild",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.TestPlatform.ObjectModel",
+      "label": "Microsoft.TestPlatform.ObjectModel",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.TestPlatform.TestHost",
+      "label": "Microsoft.TestPlatform.TestHost",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Microsoft.Win32.Registry",
+      "label": "Microsoft.Win32.Registry",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "Newtonsoft.Json",
+      "label": "Newtonsoft.Json",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "System.CodeDom",
+      "label": "System.CodeDom",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "System.Management",
+      "label": "System.Management",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "xunit.analyzers",
+      "label": "xunit.analyzers",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "xunit.v3.assert",
+      "label": "xunit.v3.assert",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "xunit.v3.common",
+      "label": "xunit.v3.common",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "xunit.v3.core.mtp-v1",
+      "label": "xunit.v3.core.mtp-v1",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "xunit.v3.extensibility.core",
+      "label": "xunit.v3.extensibility.core",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "xunit.v3.mtp-v1",
+      "label": "xunit.v3.mtp-v1",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "xunit.v3.runner.common",
+      "label": "xunit.v3.runner.common",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    },
+    {
+      "id": "xunit.v3.runner.inproc.console",
+      "label": "xunit.v3.runner.inproc.console",
+      "kind": "package",
+      "origin": "thirdparty",
+      "group": "Third-Party",
+      "targetFrameworks": [],
+      "isTest": false,
+      "tier": 0
+    }
+  ],
+  "edges": [
+    {
+      "from": "depscope",
+      "to": "System.CommandLine",
+      "kind": "package",
+      "relation": "direct",
+      "versionRange": "2.0.0-beta4.22272.1",
+      "resolvedVersion": "2.0.0-beta4.22272.1",
+      "assetType": "compile"
+    },
+    {
+      "from": "depscope",
+      "to": "Microsoft.Extensions.Logging.Console",
+      "kind": "package",
+      "relation": "direct",
+      "versionRange": "10.0.0",
+      "resolvedVersion": "10.0.0",
+      "assetType": "compile"
+    },
+    {
+      "from": "depscope",
+      "to": "Microsoft.Extensions.DependencyInjection",
+      "kind": "package",
+      "relation": "direct",
+      "versionRange": "10.0.0",
+      "resolvedVersion": "10.0.0",
+      "assetType": "compile"
+    },
+    {
+      "from": "depscope",
+      "to": "DepScope.Scanner.Model",
+      "kind": "project",
+      "relation": "direct"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.AspNetCore.Components.WebAssembly",
+      "kind": "package",
+      "relation": "direct",
+      "versionRange": "10.0.8",
+      "resolvedVersion": "10.0.8",
+      "assetType": "compile"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "MudBlazor",
+      "kind": "package",
+      "relation": "direct",
+      "versionRange": "9.5.0",
+      "resolvedVersion": "9.5.0",
+      "assetType": "compile"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "DepScope.Scanner.Model",
+      "kind": "project",
+      "relation": "direct"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.NET.Test.Sdk",
+      "kind": "package",
+      "relation": "direct",
+      "versionRange": "17.14.1",
+      "resolvedVersion": "17.14.1",
+      "assetType": "compile"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "xunit.v3",
+      "kind": "package",
+      "relation": "direct",
+      "versionRange": "3.2.2",
+      "resolvedVersion": "3.2.2",
+      "assetType": "compile"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "xunit.runner.visualstudio",
+      "kind": "package",
+      "relation": "direct",
+      "versionRange": "3.1.5",
+      "resolvedVersion": "3.1.5",
+      "assetType": "compile"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Shouldly",
+      "kind": "package",
+      "relation": "direct",
+      "versionRange": "4.3.0",
+      "resolvedVersion": "4.3.0",
+      "assetType": "compile"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "depscope",
+      "kind": "project",
+      "relation": "direct"
+    },
+    {
+      "from": "depscope",
+      "to": "Microsoft.Extensions.Configuration",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "depscope",
+      "to": "Microsoft.Extensions.Configuration.Abstractions",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "depscope",
+      "to": "Microsoft.Extensions.Configuration.Binder",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "depscope",
+      "to": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "depscope",
+      "to": "Microsoft.Extensions.Logging",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "depscope",
+      "to": "Microsoft.Extensions.Logging.Abstractions",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "depscope",
+      "to": "Microsoft.Extensions.Logging.Configuration",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "depscope",
+      "to": "Microsoft.Extensions.Options",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "depscope",
+      "to": "Microsoft.Extensions.Options.ConfigurationExtensions",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "depscope",
+      "to": "Microsoft.Extensions.Primitives",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.AspNetCore.App.Internal.Assets",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.9"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.AspNetCore.Authorization",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.AspNetCore.Components",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.AspNetCore.Components.Analyzers",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.AspNetCore.Components.Forms",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.AspNetCore.Components.Web",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.AspNetCore.Metadata",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.Configuration",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.Configuration.Abstractions",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.Configuration.Binder",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.Configuration.FileExtensions",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.Configuration.Json",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.DependencyInjection",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.Diagnostics",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.Diagnostics.Abstractions",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.FileProviders.Abstractions",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.FileProviders.Physical",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.FileSystemGlobbing",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.Localization",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.1"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.Localization.Abstractions",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.1"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.Logging",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.Logging.Abstractions",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.Options",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.Options.ConfigurationExtensions",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.Primitives",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.Extensions.Validation",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.JSInterop",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.JSInterop.WebAssembly",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.8"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.NET.ILLink.Tasks",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.9"
+    },
+    {
+      "from": "DepScope.Web",
+      "to": "Microsoft.NET.Sdk.WebAssembly.Pack",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.9"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "DiffEngine",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "11.3.0"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "EmptyFiles",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "4.4.0"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.ApplicationInsights",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "2.23.0"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.Bcl.AsyncInterfaces",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "6.0.0"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.CodeCoverage",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "17.14.1"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.Extensions.Configuration",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.Extensions.Configuration.Abstractions",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.Extensions.Configuration.Binder",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.Extensions.DependencyInjection",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.Extensions.Logging",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.Extensions.Logging.Abstractions",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.Extensions.Logging.Configuration",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.Extensions.Logging.Console",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.Extensions.Options",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.Extensions.Options.ConfigurationExtensions",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.Extensions.Primitives",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "10.0.0"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.Testing.Extensions.Telemetry",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "1.9.1"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.Testing.Extensions.TrxReport.Abstractions",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "1.9.1"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.Testing.Platform",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "1.9.1"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.Testing.Platform.MSBuild",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "1.9.1"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.TestPlatform.ObjectModel",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "17.14.1"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.TestPlatform.TestHost",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "17.14.1"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Microsoft.Win32.Registry",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "5.0.0"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "Newtonsoft.Json",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "13.0.3"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "System.CodeDom",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "6.0.0"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "System.CommandLine",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "2.0.0-beta4.22272.1"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "System.Management",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "6.0.1"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "xunit.analyzers",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "1.27.0"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "xunit.v3.assert",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "3.2.2"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "xunit.v3.common",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "3.2.2"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "xunit.v3.core.mtp-v1",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "3.2.2"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "xunit.v3.extensibility.core",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "3.2.2"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "xunit.v3.mtp-v1",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "3.2.2"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "xunit.v3.runner.common",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "3.2.2"
+    },
+    {
+      "from": "DepScope.Scanner.Tests",
+      "to": "xunit.v3.runner.inproc.console",
+      "kind": "package",
+      "relation": "transitive",
+      "resolvedVersion": "3.2.2"
+    }
+  ],
+  "findings": [
+    {
+      "rule": "redundant-transitive",
+      "severity": "warning",
+      "title": "Direct reference to \u0027Microsoft.Extensions.DependencyInjection\u0027 in \u0027depscope\u0027 is redundant",
+      "message": "\u0027Microsoft.Extensions.DependencyInjection\u0027 (resolved 10.0.0) is already brought in transitively by another direct dependency of \u0027depscope\u0027. The explicit PackageReference is not required.",
+      "nodes": [
+        "depscope",
+        "Microsoft.Extensions.DependencyInjection"
+      ],
+      "edges": [
+        "depscope-\u003EMicrosoft.Extensions.DependencyInjection"
+      ],
+      "suggestion": "Remove the direct PackageReference to \u0027Microsoft.Extensions.DependencyInjection\u0027 from \u0027depscope\u0027. Only keep it if you need to pin a specific version."
+    }
+  ],
+  "warnings": []
+}

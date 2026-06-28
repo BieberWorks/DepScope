@@ -1,0 +1,174 @@
+@page "/findings"
+@inject SnapshotService SnapshotService
+@inject NavigationManager Nav
+
+<PageTitle>DepScope — Findings</PageTitle>
+
+@if (!SnapshotService.HasSnapshot)
+{
+    <MudAlert Severity="Severity.Info">
+        No snapshot loaded. <MudLink Href="">Import a snapshot</MudLink> first.
+    </MudAlert>
+    return;
+}
+
+@{
+    var snap = SnapshotService.Snapshot!;
+}
+
+<MudText Typo="Typo.h5" Class="mb-1">Findings</MudText>
+<MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
+    @snap.ScanRoot — @snap.Findings.Count finding(s)
+</MudText>
+
+@* Severity summary chips — desktop *@
+<div class="d-flex flex-wrap gap-2 mb-3">
+    @foreach (var grp in snap.Findings.GroupBy(f => f.Severity).OrderBy(g => SeverityOrder(g.Key)))
+    {
+        var sev = grp.Key;
+        var cnt = grp.Count();
+        <MudChip T="string" Color="@SeverityColor(sev)" Size="Size.Medium"
+                 OnClick="@(() => ToggleSeverityFilter(sev))">
+            @sev (@cnt)
+        </MudChip>
+    }
+    @if (_severityFilter is not null)
+    {
+        <MudButton Variant="Variant.Text" Size="Size.Small" OnClick="() => _severityFilter = null">
+            Clear filter
+        </MudButton>
+    }
+</div>
+
+@{
+    var filtered = _severityFilter is null
+        ? snap.Findings
+        : snap.Findings.Where(f => f.Severity == _severityFilter).ToList();
+
+    // Group by severity then rule
+    var groups = filtered
+        .GroupBy(f => f.Severity)
+        .OrderBy(g => SeverityOrder(g.Key))
+        .ToList();
+}
+
+@if (!filtered.Any())
+{
+    <MudAlert Severity="Severity.Success">No findings — the dependency graph looks clean!</MudAlert>
+}
+else
+{
+    @foreach (var sevGroup in groups)
+    {
+        <MudText Typo="Typo.h6" Class="mt-4 mb-2">
+            <SeverityChip Severity="@sevGroup.Key" />
+            <span class="ml-2">@sevGroup.Key (@sevGroup.Count())</span>
+        </MudText>
+
+        @foreach (var ruleGroup in sevGroup.GroupBy(f => f.Rule).OrderBy(g => g.Key))
+        {
+            <MudText Typo="Typo.subtitle2" Color="Color.Secondary" Class="mb-1">
+                @ruleGroup.Key (@ruleGroup.Count())
+            </MudText>
+
+            @* Desktop: table *@
+            <MudHidden Breakpoint="Breakpoint.SmAndDown" Invert="false">
+                <MudTable Items="@ruleGroup.ToList()" Dense="true" Hover="true"
+                          Class="mb-3" Elevation="1">
+                    <HeaderContent>
+                        <MudTh>Title</MudTh>
+                        <MudTh>Message</MudTh>
+                        <MudTh>Nodes</MudTh>
+                        <MudTh></MudTh>
+                    </HeaderContent>
+                    <RowTemplate>
+                        <MudTd>@context.Title</MudTd>
+                        <MudTd Style="max-width:400px; white-space:normal;">@context.Message</MudTd>
+                        <MudTd>
+                            @foreach (var n in context.Nodes.Take(3))
+                            {
+                                <MudChip T="string" Size="Size.Small" Class="mr-1">@n</MudChip>
+                            }
+                            @if (context.Nodes.Count > 3)
+                            {
+                                <MudText Typo="Typo.caption">+@(context.Nodes.Count - 3)</MudText>
+                            }
+                        </MudTd>
+                        <MudTd>
+                            @if (context.Nodes.Count > 0)
+                            {
+                                <MudIconButton Icon="@Icons.Material.Filled.AccountTree"
+                                               Size="Size.Small" Title="Highlight in graph"
+                                               OnClick="@(() => HighlightInGraph(context))" />
+                            }
+                        </MudTd>
+                    </RowTemplate>
+                </MudTable>
+            </MudHidden>
+
+            @* Mobile: cards *@
+            <MudHidden Breakpoint="Breakpoint.SmAndDown" Invert="true">
+                @foreach (var f in ruleGroup)
+                {
+                    <MudCard Class="mb-2" Elevation="1">
+                        <MudCardContent Class="pa-3">
+                            <MudText Typo="Typo.subtitle2">@f.Title</MudText>
+                            <MudText Typo="Typo.body2" Class="mt-1">@f.Message</MudText>
+                            @if (f.Suggestion is not null)
+                            {
+                                <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mt-1">
+                                    Suggestion: @f.Suggestion
+                                </MudText>
+                            }
+                            <div class="d-flex flex-wrap gap-1 mt-2">
+                                @foreach (var n in f.Nodes)
+                                {
+                                    <MudChip T="string" Size="Size.Small">@n</MudChip>
+                                }
+                            </div>
+                        </MudCardContent>
+                        @if (f.Nodes.Count > 0)
+                        {
+                            <MudCardActions>
+                                <MudButton StartIcon="@Icons.Material.Filled.AccountTree"
+                                           Size="Size.Small" OnClick="@(() => HighlightInGraph(f))">
+                                    Show in Graph
+                                </MudButton>
+                            </MudCardActions>
+                        }
+                    </MudCard>
+                }
+            </MudHidden>
+        }
+    }
+}
+
+@code {
+    private string? _severityFilter;
+
+    private void ToggleSeverityFilter(string sev) =>
+        _severityFilter = _severityFilter == sev ? null : sev;
+
+    private void HighlightInGraph(Finding f)
+    {
+        // Navigate to graph with node IDs as query param
+        var ids = string.Join(",", f.Nodes.Select(Uri.EscapeDataString));
+        Nav.NavigateTo($"graph?highlight={ids}");
+    }
+
+    private static int SeverityOrder(string sev) => sev switch
+    {
+        "error"   => 0,
+        "warning" => 1,
+        "info"    => 2,
+        _         => 99,
+    };
+
+    private static Color SeverityColor(string sev) => sev switch
+    {
+        "error"   => Color.Error,
+        "warning" => Color.Warning,
+        "info"    => Color.Info,
+        _         => Color.Default,
+    };
+}

@@ -1,0 +1,15 @@
+@* Renders a MudChip coloured by finding severity. *@
+
+<MudChip T="string" Color="@ChipColor" Size="Size.Small">@Severity</MudChip>
+
+@code {
+    [Parameter, EditorRequired] public string Severity { get; set; } = "";
+
+    private Color ChipColor => Severity switch
+    {
+        "error"   => Color.Error,
+        "warning" => Color.Warning,
+        "info"    => Color.Info,
+        _         => Color.Default,
+    };
+}

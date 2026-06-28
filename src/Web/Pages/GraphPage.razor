@@ -1,0 +1,338 @@
+@page "/graph"
+@inject SnapshotService SnapshotService
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+<PageTitle>DepScope — Graph</PageTitle>
+
+@if (!SnapshotService.HasSnapshot)
+{
+    <MudAlert Severity="Severity.Info">
+        No snapshot loaded. <MudLink Href="">Import a snapshot</MudLink> first.
+    </MudAlert>
+    return;
+}
+
+<MudText Typo="Typo.h5" Class="mb-2">Dependency Graph</MudText>
+<MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
+    @SnapshotService.Snapshot!.ScanRoot — @_nodes.Count nodes · @_edges.Count edges
+</MudText>
+
+@if (!SnapshotService.Snapshot!.HasResolvedGraph)
+{
+    <MudAlert Severity="Severity.Info" Dense="true" Class="mb-2">
+        Resolved graph unavailable — run <code>dotnet restore</code> then re-scan to see transitive deps &amp; redundancy findings.
+    </MudAlert>
+}
+
+@* ── Desktop: inline filter bar ── *@
+<MudHidden Breakpoint="Breakpoint.SmAndDown">
+    <MudPaper Class="pa-2 mb-3" Elevation="1">
+        <GraphFilterBar LayoutMode="_layoutMode" VisibleOrigins="_visibleOrigins"
+                        VisibleEdgeKinds="_visibleEdgeKinds"
+                        VisibleRelations="_visibleRelations"
+                        HasTransitiveEdges="_hasTransitiveEdges"
+                        OnLayoutChanged="OnLayoutChanged"
+                        OnOriginsChanged="OnOriginsChanged"
+                        OnEdgeKindsChanged="OnEdgeKindsChanged"
+                        OnRelationsChanged="OnRelationsChanged"
+                        OnSaveLayout="() => _graph?.SaveLayoutAsync()"
+                        OnResetLayout="ResetLayout"
+                        OnResetFilters="ResetFilters" />
+    </MudPaper>
+</MudHidden>
+
+@* ── Mobile: filter drawer ── *@
+<MudHidden Breakpoint="Breakpoint.MdAndUp">
+    <div class="d-flex align-center gap-2 mb-2">
+        <MudIconButton Icon="@Icons.Material.Filled.FilterList"
+                       OnClick="@(() => _filterDrawerOpen = true)" />
+        <MudText Typo="Typo.body2">Filters</MudText>
+        <MudSpacer />
+        <MudText Typo="Typo.caption" Color="Color.Secondary">Best viewed on a larger screen</MudText>
+    </div>
+    <MudDrawer @bind-Open="_filterDrawerOpen" Anchor="Anchor.Bottom" Elevation="4"
+               Variant="DrawerVariant.Temporary">
+        <MudDrawerHeader>
+            <MudText Typo="Typo.h6">Filters</MudText>
+            <MudSpacer />
+            <MudIconButton Icon="@Icons.Material.Filled.Close"
+                           OnClick="@(() => _filterDrawerOpen = false)" />
+        </MudDrawerHeader>
+        <MudContainer Class="pb-4">
+            <GraphFilterBar LayoutMode="_layoutMode" VisibleOrigins="_visibleOrigins"
+                            VisibleEdgeKinds="_visibleEdgeKinds"
+                            OnLayoutChanged="OnLayoutChanged"
+                            OnOriginsChanged="OnOriginsChanged"
+                            OnEdgeKindsChanged="OnEdgeKindsChanged"
+                            OnSaveLayout="() => _graph?.SaveLayoutAsync()"
+                            OnResetLayout="ResetLayout"
+                            OnResetFilters="ResetFilters" />
+        </MudContainer>
+    </MudDrawer>
+</MudHidden>
+
+@* ── Graph canvas ── *@
+<div style="position:relative; width:100%;">
+    <CytoscapeGraph @ref="_graph"
+                    Nodes="@_nodes" Edges="@_edges"
+                    Height="650px"
+                    PersistKey="depscope-main"
+                    Layout="@_layoutMode"
+                    ExportFileName="depscope-graph.png"
+                    OnNodeClicked="OnNodeClicked"
+                    OnBackgroundTapped="OnBackgroundTapped" />
+
+    @* Toolbar overlay — zoom/fit/fullscreen/export *@
+    <div style="position:absolute; top:8px; right:8px; display:flex; flex-direction:column;
+                gap:4px; z-index:5;">
+        <MudTooltip Text="Fit graph">
+            <MudIconButton Icon="@Icons.Material.Filled.FitScreen" Size="Size.Small"
+                           OnClick="@(() => _graph?.FitGraphAsync())" />
+        </MudTooltip>
+        <MudTooltip Text="Zoom in">
+            <MudIconButton Icon="@Icons.Material.Filled.ZoomIn" Size="Size.Small"
+                           OnClick="@(() => _graph?.ZoomByFactorAsync(1.3))" />
+        </MudTooltip>
+        <MudTooltip Text="Zoom out">
+            <MudIconButton Icon="@Icons.Material.Filled.ZoomOut" Size="Size.Small"
+                           OnClick="@(() => _graph?.ZoomByFactorAsync(0.77))" />
+        </MudTooltip>
+        <MudTooltip Text="Fullscreen">
+            <MudIconButton Icon="@Icons.Material.Filled.Fullscreen" Size="Size.Small"
+                           OnClick="@(() => _graph?.ToggleFullscreenAsync())" />
+        </MudTooltip>
+        <MudTooltip Text="Export PNG">
+            <MudIconButton Icon="@Icons.Material.Filled.Image" Size="Size.Small"
+                           OnClick="@(() => _graph?.ExportPngAsync())" />
+        </MudTooltip>
+    </div>
+
+    @* Node detail panel *@
+    @if (_selectedNode is not null)
+    {
+        <MudPaper Class="pa-3" Elevation="6"
+                  Style="position:absolute; top:8px; left:8px; width:min(320px,90%);
+                         max-height:calc(100% - 16px); overflow:auto; z-index:5;">
+            <div class="d-flex justify-space-between align-center mb-2">
+                <MudText Typo="Typo.subtitle1" Style="word-break:break-all;">
+                    @_selectedNode.Label
+                </MudText>
+                <MudIconButton Icon="@Icons.Material.Filled.Close" Size="Size.Small"
+                               OnClick="CloseDetail" />
+            </div>
+            <div class="d-flex flex-wrap gap-1 mb-2">
+                <OriginChip Origin="@_selectedNode.Origin" />
+                <MudChip T="string" Size="Size.Small" Color="Color.Default">@_selectedNode.Kind</MudChip>
+                @if (_selectedNode.IsTest)
+                {
+                    <MudChip T="string" Size="Size.Small" Color="Color.Warning">test</MudChip>
+                }
+                @if (_selectedNode.Tier > 0)
+                {
+                    <MudChip T="string" Size="Size.Small" Color="Color.Primary">
+                        Tier @_selectedNode.Tier
+                    </MudChip>
+                }
+            </div>
+            @if (_selectedNode.TargetFrameworks.Count > 0)
+            {
+                <MudText Typo="Typo.caption" Color="Color.Secondary">
+                    @string.Join(", ", _selectedNode.TargetFrameworks)
+                </MudText>
+            }
+
+            @{
+                var deps = SnapshotService.GetEdgesFrom(_selectedNode.Id);
+            }
+            @if (deps.Count > 0)
+            {
+                <MudText Typo="Typo.caption" Class="mt-2 mb-1" Color="Color.Secondary">
+                    Depends on (@deps.Count)
+                </MudText>
+                @foreach (var e in deps.Take(8))
+                {
+                    <MudText Typo="Typo.body2">
+                        <MudLink Href="@($"project/{Uri.EscapeDataString(e.To)}")">@e.To</MudLink>
+                        @if (e.VersionRange is not null)
+                        {
+                            <MudText Typo="Typo.caption" Inline="true" Color="Color.Secondary">
+                                &nbsp;@e.VersionRange
+                            </MudText>
+                        }
+                    </MudText>
+                }
+                @if (deps.Count > 8)
+                {
+                    <MudLink Href="@($"project/{Uri.EscapeDataString(_selectedNode.Id)}")">
+                        … +@(deps.Count - 8) more
+                    </MudLink>
+                }
+            }
+
+            @{
+                var usedBy = SnapshotService.GetEdgesTo(_selectedNode.Id);
+            }
+            @if (usedBy.Count > 0)
+            {
+                <MudText Typo="Typo.caption" Class="mt-2 mb-1" Color="Color.Secondary">
+                    Used by (@usedBy.Count)
+                </MudText>
+                @foreach (var e in usedBy.Take(5))
+                {
+                    <MudText Typo="Typo.body2">@e.From</MudText>
+                }
+                @if (usedBy.Count > 5)
+                {
+                    <MudLink Href="@($"project/{Uri.EscapeDataString(_selectedNode.Id)}")">
+                        … more
+                    </MudLink>
+                }
+            }
+
+            <div class="mt-3">
+                <MudLink Href="@($"project/{Uri.EscapeDataString(_selectedNode.Id)}")"
+                         Typo="Typo.caption">
+                    Full detail →
+                </MudLink>
+            </div>
+        </MudPaper>
+    }
+</div>
+
+@code {
+    private CytoscapeGraph? _graph;
+    private DepNode? _selectedNode;
+    private bool _filterDrawerOpen;
+
+    private List<CyDepNode> _nodes = [];
+    private List<CyDepEdge> _edges = [];
+
+    private string _layoutMode = "cose";
+    private IEnumerable<string> _visibleOrigins   = ["internal", "firstparty", "thirdparty"];
+    private IEnumerable<string> _visibleEdgeKinds = ["project", "package"];
+    // Default: transitive edges hidden (avoid 77-edge overload on first load)
+    private IEnumerable<string> _visibleRelations = ["direct"];
+    private bool _hasTransitiveEdges;
+
+    protected override void OnInitialized()
+    {
+        SnapshotService.OnChange += OnSnapshotChanged;
+        RebuildGraph();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && _graph is not null)
+            await _graph.SetRelationFilterAsync(_visibleRelations);
+    }
+
+    private void OnSnapshotChanged()
+    {
+        RebuildGraph();
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void RebuildGraph()
+    {
+        var snap = SnapshotService.Snapshot;
+        if (snap is null) { _nodes = []; _edges = []; _hasTransitiveEdges = false; return; }
+
+        _hasTransitiveEdges = snap.HasResolvedGraph &&
+            snap.Edges.Any(e => string.Equals(e.Relation, "transitive", StringComparison.OrdinalIgnoreCase));
+
+        var inDegree = snap.Nodes.ToDictionary(n => n.Id, _ => 0, StringComparer.OrdinalIgnoreCase);
+        foreach (var e in snap.Edges)
+            if (inDegree.ContainsKey(e.To)) inDegree[e.To]++;
+
+        _nodes = snap.Nodes.Select(n => new CyDepNode
+        {
+            Id       = n.Id,
+            Label    = n.Label,
+            Origin   = n.Origin,
+            Kind     = n.Kind,
+            Group    = n.Group ?? "",
+            Tier     = n.Tier,
+            IsTest   = n.IsTest,
+            InDegree = inDegree.GetValueOrDefault(n.Id),
+        }).ToList();
+
+        _edges = snap.Edges.Select(e => new CyDepEdge
+        {
+            Source   = e.From,
+            Target   = e.To,
+            Kind     = e.Kind,
+            Relation = e.Relation,
+        }).ToList();
+    }
+
+    private async Task OnLayoutChanged(string mode)
+    {
+        _layoutMode = mode;
+        if (_graph is not null)
+            await _graph.ApplyLayoutAsync(mode);
+    }
+
+    private async Task OnOriginsChanged(IEnumerable<string> origins)
+    {
+        _visibleOrigins = origins;
+        if (_graph is not null)
+            await _graph.SetOriginFilterAsync(origins);
+    }
+
+    private async Task OnEdgeKindsChanged(IEnumerable<string> kinds)
+    {
+        _visibleEdgeKinds = kinds;
+        if (_graph is not null)
+            await _graph.SetEdgeKindFilterAsync(kinds);
+    }
+
+    private async Task OnRelationsChanged(IEnumerable<string> relations)
+    {
+        _visibleRelations = relations;
+        if (_graph is not null)
+            await _graph.SetRelationFilterAsync(relations);
+    }
+
+    private async Task ResetLayout()
+    {
+        if (_graph is not null) await _graph.ResetLayoutAsync();
+    }
+
+    private void ResetFilters()
+    {
+        _visibleOrigins   = ["internal", "firstparty", "thirdparty"];
+        _visibleEdgeKinds = ["project", "package"];
+        _visibleRelations = ["direct"];
+        _ = _graph?.SetOriginFilterAsync(null);
+        _ = _graph?.SetEdgeKindFilterAsync(null);
+        _ = _graph?.SetRelationFilterAsync(["direct"]);
+    }
+
+    private async Task OnNodeClicked(string id)
+    {
+        _selectedNode = SnapshotService.GetNode(id);
+        StateHasChanged();
+        if (_selectedNode is null || _graph is null) return;
+
+        var relatedIds = SnapshotService.GetEdgesFrom(id).Select(e => e.To)
+            .Concat(SnapshotService.GetEdgesTo(id).Select(e => e.From))
+            .Append(id)
+            .Distinct()
+            .ToArray();
+        await _graph.SetBaseHighlightAsync(relatedIds);
+    }
+
+    private void CloseDetail()
+    {
+        _selectedNode = null;
+        _ = _graph?.ResetHighlightAsync();
+    }
+
+    private void OnBackgroundTapped()
+    {
+        _selectedNode = null;
+        _ = _graph?.ResetHighlightAsync();
+        StateHasChanged();
+    }
+}

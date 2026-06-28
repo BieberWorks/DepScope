@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Scanner.Model/">
+    <Project Path="src/Scanner.Model/DepScope.Scanner.Model.csproj" />
+  </Folder>
+  <Folder Name="/src/Scanner/">
+    <Project Path="src/Scanner/DepScope.Scanner.csproj" />
+  </Folder>
+  <Folder Name="/src/Web/">
+    <Project Path="src/Web/DepScope.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/Scanner.Tests/">
+    <Project Path="tests/Scanner.Tests/DepScope.Scanner.Tests.csproj" />
+  </Folder>
+</Solution>

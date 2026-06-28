@@ -1,0 +1,15 @@
+@* Renders a MudChip coloured by node origin. *@
+
+<MudChip T="string" Color="@ChipColor" Size="Size.Small">@Origin</MudChip>
+
+@code {
+    [Parameter, EditorRequired] public string Origin { get; set; } = "";
+
+    private Color ChipColor => Origin switch
+    {
+        "internal"   => Color.Primary,
+        "firstparty" => Color.Secondary,
+        "thirdparty" => Color.Default,
+        _            => Color.Default,
+    };
+}

@@ -1,0 +1,321 @@
+@page "/project/{NodeId}"
+@inject SnapshotService SnapshotService
+@inject NavigationManager Nav
+
+<PageTitle>DepScope — @NodeId</PageTitle>
+
+@if (!SnapshotService.HasSnapshot)
+{
+    <MudAlert Severity="Severity.Info">
+        No snapshot loaded. <MudLink Href="">Import a snapshot</MudLink> first.
+    </MudAlert>
+    return;
+}
+
+@{
+    var node = SnapshotService.GetNode(NodeId);
+}
+
+@if (node is null)
+{
+    <MudAlert Severity="Severity.Warning">Node "@NodeId" not found in snapshot.</MudAlert>
+    <MudButton StartIcon="@Icons.Material.Filled.ArrowBack" Variant="Variant.Text"
+               OnClick='() => Nav.NavigateTo("graph")'>Back to Graph</MudButton>
+    return;
+}
+
+@{
+    var snap        = SnapshotService.Snapshot!;
+    var allDeps     = SnapshotService.GetEdgesFrom(node.Id);
+    var directDeps  = allDeps.Where(e => !string.Equals(e.Relation, "transitive", StringComparison.OrdinalIgnoreCase)).ToList();
+    var transitiveDeps = allDeps.Where(e => string.Equals(e.Relation, "transitive", StringComparison.OrdinalIgnoreCase)).ToList();
+    var usedByEdges = SnapshotService.GetEdgesTo(node.Id);
+    var findings    = SnapshotService.GetFindingsForNode(node.Id);
+}
+
+<div class="d-flex align-center gap-2 mb-1">
+    <MudIconButton Icon="@Icons.Material.Filled.ArrowBack" Size="Size.Small"
+                   OnClick='() => Nav.NavigateTo("graph")' />
+    <MudText Typo="Typo.h5" Style="word-break:break-all;">@node.Label</MudText>
+</div>
+
+<div class="d-flex flex-wrap gap-1 mb-4">
+    <OriginChip Origin="@node.Origin" />
+    <MudChip T="string" Size="Size.Small" Color="Color.Default">@node.Kind</MudChip>
+    @if (node.IsTest)
+    {
+        <MudChip T="string" Size="Size.Small" Color="Color.Warning">test</MudChip>
+    }
+    @if (node.Tier > 0)
+    {
+        <MudChip T="string" Size="Size.Small" Color="Color.Primary">Tier @node.Tier</MudChip>
+    }
+    @if (node.Group is not null)
+    {
+        <MudChip T="string" Size="Size.Small" Color="Color.Default">@node.Group</MudChip>
+    }
+    @if (node.OutputType is not null)
+    {
+        <MudChip T="string" Size="Size.Small" Color="Color.Default">@node.OutputType</MudChip>
+    }
+</div>
+
+@if (node.TargetFrameworks.Count > 0)
+{
+    <MudText Typo="Typo.body2" Class="mb-3" Color="Color.Secondary">
+        Target frameworks: @string.Join(", ", node.TargetFrameworks)
+    </MudText>
+}
+
+@if (!snap.HasResolvedGraph)
+{
+    <MudAlert Severity="Severity.Info" Dense="true" Class="mb-3">
+        Resolved graph unavailable — run <code>dotnet restore</code> then re-scan to see transitive deps &amp; redundancy findings.
+    </MudAlert>
+}
+
+@* Findings for this node *@
+@if (findings.Count > 0)
+{
+    <MudText Typo="Typo.h6" Class="mb-2">
+        Findings (@findings.Count)
+    </MudText>
+    @foreach (var f in findings)
+    {
+        <MudAlert Severity="@ToAlertSeverity(f.Severity)" Class="mb-2">
+            <strong>@f.Rule — @f.Title</strong><br />
+            @f.Message
+            @if (f.Suggestion is not null)
+            {
+                <br /><em>Suggestion: @f.Suggestion</em>
+            }
+        </MudAlert>
+    }
+}
+
+<MudGrid Spacing="3">
+    @* Direct dependencies *@
+    <MudItem xs="12" md="6">
+        <MudText Typo="Typo.h6" Class="mb-2">Direct dependencies (@directDeps.Count)</MudText>
+        @if (directDeps.Count == 0)
+        {
+            <MudText Typo="Typo.body2" Color="Color.Secondary">No direct dependencies.</MudText>
+        }
+        else
+        {
+            @* Desktop: table *@
+            <MudHidden Breakpoint="Breakpoint.SmAndDown" Invert="false">
+                <MudTable Items="@directDeps" Dense="true" Hover="true" Elevation="1">
+                    <HeaderContent>
+                        <MudTh>Id</MudTh>
+                        <MudTh>Kind</MudTh>
+                        <MudTh>Declared</MudTh>
+                        @if (snap.HasResolvedGraph)
+                        {
+                            <MudTh>Resolved</MudTh>
+                        }
+                        <MudTh>Origin</MudTh>
+                    </HeaderContent>
+                    <RowTemplate>
+                        @{
+                            var depNode = SnapshotService.GetNode(context.To);
+                        }
+                        <MudTd>
+                            <MudLink Href="@($"project/{Uri.EscapeDataString(context.To)}")">
+                                @context.To
+                            </MudLink>
+                        </MudTd>
+                        <MudTd>@context.Kind</MudTd>
+                        <MudTd>@(context.VersionRange ?? "—")</MudTd>
+                        @if (snap.HasResolvedGraph)
+                        {
+                            <MudTd>
+                                @(context.ResolvedVersion ?? "—")
+                                @if (!string.IsNullOrEmpty(context.AssetType) && context.AssetType != "compile")
+                                {
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Default"
+                                             Class="ml-1">@context.AssetType</MudChip>
+                                }
+                            </MudTd>
+                        }
+                        <MudTd>
+                            @if (depNode is not null)
+                            {
+                                <OriginChip Origin="@depNode.Origin" />
+                            }
+                        </MudTd>
+                    </RowTemplate>
+                </MudTable>
+            </MudHidden>
+
+            @* Mobile: cards *@
+            <MudHidden Breakpoint="Breakpoint.SmAndDown" Invert="true">
+                @foreach (var e in directDeps)
+                {
+                    var depNode = SnapshotService.GetNode(e.To);
+                    <MudCard Class="mb-2" Elevation="1">
+                        <MudCardContent Class="pa-3">
+                            <MudLink Href="@($"project/{Uri.EscapeDataString(e.To)}")">
+                                <MudText Typo="Typo.subtitle2">@e.To</MudText>
+                            </MudLink>
+                            <div class="d-flex flex-wrap gap-1 mt-1">
+                                <MudChip T="string" Size="Size.Small">@e.Kind</MudChip>
+                                @if (e.VersionRange is not null)
+                                {
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary">
+                                        @e.VersionRange
+                                    </MudChip>
+                                }
+                                @if (snap.HasResolvedGraph && e.ResolvedVersion is not null)
+                                {
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Info">
+                                        resolved: @e.ResolvedVersion
+                                    </MudChip>
+                                }
+                                @if (!string.IsNullOrEmpty(e.AssetType) && e.AssetType != "compile")
+                                {
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Default">
+                                        @e.AssetType
+                                    </MudChip>
+                                }
+                                @if (depNode is not null)
+                                {
+                                    <OriginChip Origin="@depNode.Origin" />
+                                }
+                            </div>
+                        </MudCardContent>
+                    </MudCard>
+                }
+            </MudHidden>
+        }
+
+        @* Transitive dependencies — collapsed section *@
+        @if (transitiveDeps.Count > 0)
+        {
+            <MudExpansionPanels Class="mt-3" Elevation="0">
+                <MudExpansionPanel>
+                    <TitleContent>
+                        <MudText Typo="Typo.subtitle2" Color="Color.Secondary">
+                            Transitive (@transitiveDeps.Count) — dotted edges in graph
+                        </MudText>
+                    </TitleContent>
+                    <ChildContent>
+                        @* Desktop: table *@
+                        <MudHidden Breakpoint="Breakpoint.SmAndDown" Invert="false">
+                            <MudTable Items="@transitiveDeps" Dense="true" Hover="true" Elevation="0">
+                                <HeaderContent>
+                                    <MudTh>Id</MudTh>
+                                    <MudTh>Resolved version</MudTh>
+                                    <MudTh>Origin</MudTh>
+                                </HeaderContent>
+                                <RowTemplate>
+                                    @{
+                                        var tDepNode = SnapshotService.GetNode(context.To);
+                                    }
+                                    <MudTd Style="opacity:0.75;">
+                                        <MudLink Href="@($"project/{Uri.EscapeDataString(context.To)}")">
+                                            @context.To
+                                        </MudLink>
+                                    </MudTd>
+                                    <MudTd Style="opacity:0.75;">@(context.ResolvedVersion ?? "—")</MudTd>
+                                    <MudTd>
+                                        @if (tDepNode is not null)
+                                        {
+                                            <OriginChip Origin="@tDepNode.Origin" />
+                                        }
+                                    </MudTd>
+                                </RowTemplate>
+                            </MudTable>
+                        </MudHidden>
+
+                        @* Mobile: compact list *@
+                        <MudHidden Breakpoint="Breakpoint.SmAndDown" Invert="true">
+                            @foreach (var e in transitiveDeps)
+                            {
+                                <MudCard Class="mb-1" Elevation="0">
+                                    <MudCardContent Class="pa-2">
+                                        <MudLink Href="@($"project/{Uri.EscapeDataString(e.To)}")">
+                                            <MudText Typo="Typo.body2" Color="Color.Secondary">@e.To</MudText>
+                                        </MudLink>
+                                        @if (e.ResolvedVersion is not null)
+                                        {
+                                            <MudText Typo="Typo.caption" Color="Color.Secondary">
+                                                @e.ResolvedVersion
+                                            </MudText>
+                                        }
+                                    </MudCardContent>
+                                </MudCard>
+                            }
+                        </MudHidden>
+                    </ChildContent>
+                </MudExpansionPanel>
+            </MudExpansionPanels>
+        }
+    </MudItem>
+
+    @* Used by *@
+    <MudItem xs="12" md="6">
+        <MudText Typo="Typo.h6" Class="mb-2">Used by (@usedByEdges.Count)</MudText>
+        @if (usedByEdges.Count == 0)
+        {
+            <MudText Typo="Typo.body2" Color="Color.Secondary">Not referenced by any project in this snapshot.</MudText>
+        }
+        else
+        {
+            @* Desktop: table *@
+            <MudHidden Breakpoint="Breakpoint.SmAndDown" Invert="false">
+                <MudTable Items="@usedByEdges.ToList()" Dense="true" Hover="true" Elevation="1">
+                    <HeaderContent>
+                        <MudTh>Project</MudTh>
+                        <MudTh>Kind</MudTh>
+                        <MudTh>Version</MudTh>
+                    </HeaderContent>
+                    <RowTemplate>
+                        <MudTd>
+                            <MudLink Href="@($"project/{Uri.EscapeDataString(context.From)}")">
+                                @context.From
+                            </MudLink>
+                        </MudTd>
+                        <MudTd>@context.Kind</MudTd>
+                        <MudTd>@(context.VersionRange ?? "—")</MudTd>
+                    </RowTemplate>
+                </MudTable>
+            </MudHidden>
+
+            @* Mobile: cards *@
+            <MudHidden Breakpoint="Breakpoint.SmAndDown" Invert="true">
+                @foreach (var e in usedByEdges)
+                {
+                    <MudCard Class="mb-2" Elevation="1">
+                        <MudCardContent Class="pa-3">
+                            <MudLink Href="@($"project/{Uri.EscapeDataString(e.From)}")">
+                                <MudText Typo="Typo.subtitle2">@e.From</MudText>
+                            </MudLink>
+                            <div class="d-flex flex-wrap gap-1 mt-1">
+                                <MudChip T="string" Size="Size.Small">@e.Kind</MudChip>
+                                @if (e.VersionRange is not null)
+                                {
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary">
+                                        @e.VersionRange
+                                    </MudChip>
+                                }
+                            </div>
+                        </MudCardContent>
+                    </MudCard>
+                }
+            </MudHidden>
+        }
+    </MudItem>
+</MudGrid>
+
+@code {
+    [Parameter] public string NodeId { get; set; } = "";
+
+    private static Severity ToAlertSeverity(string sev) => sev switch
+    {
+        "error"   => Severity.Error,
+        "warning" => Severity.Warning,
+        "info"    => Severity.Info,
+        _         => Severity.Normal,
+    };
+}

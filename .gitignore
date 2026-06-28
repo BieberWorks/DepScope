@@ -1,0 +1,19 @@
+# .NET build output
+bin/
+obj/
+artifacts/
+[Dd]ebug/
+[Rr]elease/
+publish/
+*.user
+*.suo
+.vs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Local scan outputs — never commit other projects' dependency data (customer/IP).
+# Keep only the tool's own self-scan demo.
+sample/*
+!sample/depscope.json

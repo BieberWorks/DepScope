@@ -1,0 +1,79 @@
+@inherits LayoutComponentBase
+@inject SnapshotService SnapshotService
+@inject ThemeService ThemeService
+@inject NavigationManager Nav
+
+<MudLayout>
+    <MudAppBar Elevation="1" Color="Color.Primary">
+        <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start"
+                       OnClick="ToggleDrawer" />
+        <MudText Typo="Typo.h6" Class="ml-2 d-none d-sm-flex">DepScope</MudText>
+        <MudText Typo="Typo.h6" Class="ml-2 d-flex d-sm-none">DS</MudText>
+
+        @* WIP Banner — visible while tool version is < 1.0 *@
+        <MudChip T="string" Color="Color.Warning" Size="Size.Small" Class="ml-2">WIP / Pre-Release</MudChip>
+
+        <MudSpacer />
+
+        @if (SnapshotService.HasSnapshot)
+        {
+            <MudTooltip Text="@($"Snapshot: {SnapshotService.Snapshot!.ScanRoot}")">
+                <MudChip T="string" Color="Color.Success" Size="Size.Small" Class="mr-1">
+                    @SnapshotService.Snapshot!.ScanRoot
+                </MudChip>
+            </MudTooltip>
+        }
+
+        <MudIconButton Color="Color.Inherit"
+                       Icon="@(ThemeService.IsDarkMode ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
+                       OnClick="ToggleTheme" />
+    </MudAppBar>
+
+    <MudDrawer @bind-Open="_drawerOpen" Elevation="2" Variant="DrawerVariant.Responsive">
+        <MudNavMenu>
+            <MudNavLink Href="" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Upload">
+                Import
+            </MudNavLink>
+            @if (SnapshotService.HasSnapshot)
+            {
+                <MudNavLink Href="graph" Icon="@Icons.Material.Filled.AccountTree">
+                    Graph
+                </MudNavLink>
+                <MudNavLink Href="findings" Icon="@Icons.Material.Filled.BugReport">
+                    Findings
+                    @if (SnapshotService.Snapshot?.Findings.Count > 0)
+                    {
+                        <MudChip T="string" Size="Size.Small" Color="Color.Warning" Class="ml-1">
+                            @SnapshotService.Snapshot.Findings.Count
+                        </MudChip>
+                    }
+                </MudNavLink>
+            }
+        </MudNavMenu>
+    </MudDrawer>
+
+    <MudMainContent>
+        <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="py-4">
+            @Body
+        </MudContainer>
+    </MudMainContent>
+</MudLayout>
+
+@code {
+    private bool _drawerOpen = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        SnapshotService.OnChange += StateHasChanged;
+        ThemeService.Changed += StateHasChanged;
+
+        // Restore the last imported snapshot globally, so deep-links / reloads onto
+        // /graph, /findings, /project/* also have the snapshot (not just the import page).
+        if (!SnapshotService.HasSnapshot)
+            await SnapshotService.TryRestoreFromStorageAsync();
+    }
+
+    private void ToggleDrawer() => _drawerOpen = !_drawerOpen;
+
+    private async Task ToggleTheme() => await ThemeService.ToggleAsync();
+}
